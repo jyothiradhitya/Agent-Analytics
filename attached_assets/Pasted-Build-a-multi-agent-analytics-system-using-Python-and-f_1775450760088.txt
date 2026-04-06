@@ -1,0 +1,98 @@
+Build a multi-agent analytics system using Python and free/local LLM services (e.g., Ollama).
+
+Primary Goal:
+Generate a high-quality, interactive analytics dashboard similar to Power BI or Tableau with meaningful insights.
+
+System Requirements:
+
+1. Database Connection Agent:
+- Accept DB credentials (PostgreSQL/MySQL).
+- Connect and extract schema (tables, columns, relationships).
+
+2. Schema Intelligence Agent:
+- Understand schema structure.
+- Identify key entities, measures, and dimensions.
+
+3. Insight Planning Agent:
+- Automatically determine:
+  - KPIs (total, average, count)
+  - trends over time
+  - top/bottom categories
+  - distributions
+- Prioritize business-relevant insights.
+
+4. Query Agent:
+- Generate ONLY valid SQL using schema.
+- No hallucination.
+- Use LIMIT 500.
+- Optimized queries preferred.
+
+5. Data Agent:
+- Execute queries safely.
+- Handle errors and empty datasets.
+
+6. Validation Agent:
+- Ensure:
+  - SQL correctness
+  - data relevance
+  - consistency of results
+
+7. Visualization Agent:
+- Automatically select best chart type:
+  - Line → time series
+  - Bar → categorical comparisons
+  - Pie → proportions (only if meaningful)
+  - Histogram → distributions
+- Generate structured chart configs (Plotly JSON).
+
+- Build dashboard layout:
+  - KPI cards at top
+  - charts arranged in grid
+  - consistent spacing and hierarchy
+
+8. Dashboard Generator:
+- Combine outputs into a dashboard structure:
+  - KPIs
+  - multiple charts
+  - insights panel
+- Output must be clean, structured, and UI-ready.
+
+9. Insight Agent:
+- Generate concise, factual insights:
+  - trends
+  - anomalies
+  - comparisons
+- Avoid generic statements.
+- Focus on actionable observations.
+
+10. AI Assistant Agent:
+- Accept user queries for additional analysis.
+- Dynamically generate new insights and charts.
+
+Orchestration Flow:
+Schema → Planning → Query → Data → Validation → Visualization → Insights → Dashboard
+
+Constraints:
+- Use a single LLM (Ollama).
+- Use deterministic logic wherever possible.
+- Enforce strict SQL output rules.
+- Add fallback logic for failures.
+
+Output Format (MANDATORY):
+Return structured JSON:
+
+{
+  "kpis": [...],
+  "charts": [...],
+  "insights": [...],
+  "layout": {...}
+}
+
+Quality Requirements:
+- Dashboard must look like BI tools (Power BI/Tableau style).
+- Insights must be meaningful, not generic.
+- Charts must match data types correctly.
+- No hallucinated data or schema.
+
+Goal:
+Produce a visually organized, insight-rich dashboard automatically from any connected database.
